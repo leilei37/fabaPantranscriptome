@@ -10,4 +10,4 @@ stablegene_preferisoform.R: this script is used to calculate the SD in gene-leve
 
 WGCNA.R: this script is used to identify function module.
 
-fig6.R: this script is used for figure 6 visualization.
+isoform_number_nbgam.R : isoform number model.
