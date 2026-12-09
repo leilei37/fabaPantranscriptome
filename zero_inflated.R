@@ -2,7 +2,7 @@ counts<-read.csv('~/Downloads/legume/isoseq/filter/expression_matrix/all_gene_le
 
 library(DESeq2)
 sizeFactors <- estimateSizeFactorsForMatrix(counts)
-eff_libsize <- colSums(counts) * sizeFactors   # 或直接用 sizeFactors 作为 offset
+eff_libsize <- colSums(counts) * sizeFactors   
 library(glmmTMB)
 counts_mat <- as.matrix(t(counts))
 fit_zinb_gene <- function(g, counts_mat, eff_libsize) {
@@ -13,13 +13,7 @@ fit_zinb_gene <- function(g, counts_mat, eff_libsize) {
     offset_log_lib = log(eff_libsize)
   )
   
-  ######### what we choose
-#  m <- glmmTMB(
-#    count ~ 1 + offset(offset_log_lib),   # 均值部分只包含截距 + offset
-#    ziformula = ~ 1,                      # 零膨胀部分用一个截距（基因整体的结构零概率）
-#    family = nbinom2(),
-#    data = dat
-#  )
+
   m <- glmmTMB(
     count ~ 1 + offset(offset_log_lib),  
     ziformula = ~ log_lib,                     # structure zero probility changed by depth
@@ -32,8 +26,8 @@ posterior_absence <- function(model, eff_libsize, counts_vec) {
   dat <- data.frame(offset_log_lib = log(eff_libsize),
                     log_lib = log(eff_libsize))
   
-  mu  <- predict(model, type = "response", newdata = dat)   # NB 均值 μ_i
-  zi  <- predict(model, type = "zprob",    newdata = dat)   # 结构零概率 π_i
+  mu  <- predict(model, type = "response", newdata = dat)   
+  zi  <- predict(model, type = "zprob",    newdata = dat)  
   
   # nbinom2: var = mu * (1 + mu/k); size = k = dispersion
   k <- sigma(model)
