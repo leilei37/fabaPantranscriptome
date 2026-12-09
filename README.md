@@ -6,6 +6,8 @@ These are organised as follows:
 
 isoform_number_nbgam.R : isoform number model.
 
+juction
+
 zero_inflated.R: define ecore/ecloud/eshell gene regarding of read depth.
 
 stablegene_preferisoform.R: this script is used to calculate the SD in gene-level and find isoform switch in each gene.
